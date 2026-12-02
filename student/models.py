@@ -1,7 +1,9 @@
 from django.db import models
 from authentication.models import Profile
+import uuid
 
 class Course(models.Model):
+    uuid = models.UUIDField(default=uuid.uuid4,editable=False,unique=True)
     course_name=models.CharField(max_length=25)
 
     class Meta:
@@ -13,6 +15,7 @@ class Course(models.Model):
     
 
 class Student(models.Model):
+    uuid = models.UUIDField(default=uuid.uuid4,editable=False,unique=True)
     name=models.CharField(max_length=25)
     roll_number=models.IntegerField()
     course=models.ForeignKey(Course,on_delete=models.PROTECT,related_name='studentcourse')
